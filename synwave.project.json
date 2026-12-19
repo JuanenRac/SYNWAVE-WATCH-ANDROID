@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "SYNWAVE",
+  "name": "SYNWAVE-WATCH-ANDROID",
+  "version": "0.0.1",
+  "role": "Alerts and summary on the wrist",
+  "stack": "Kotlin, Compose for Wear OS",
+  "technologies": [
+    "Kotlin",
+    "Wear OS",
+    "Compose"
+  ],
+  "deployment_target": "Wear OS watches",
+  "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
+  "family": "Clients",
+  "parent": "SYNWAVE-CORE",
+  "native_version": "0.0.1",
+  "build": "./gradlew test",
+  "notes": "Repository skeleton. Kotlin alert inbox with tests and a Wear OS screen that shows there is no link. Nothing has run on SYNWAVE hardware."
+}
