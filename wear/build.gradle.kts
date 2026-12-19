@@ -10,7 +10,9 @@ plugins {
 
 android {
     namespace = "es.electrohobby3d.synwave.watch"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         // The same identifier as the phone app, so that the two can talk to each other.
         applicationId = "es.electrohobby3d.synwave"
