@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">未连接</string>
+    <string name="server_address">服务器地址</string>
+    <string name="check_certificate">检查证书</string>
+    <string name="certificate_compare">请与安装程序显示的指纹核对</string>
+    <string name="certificate_matches">一致</string>
+    <string name="user">用户（留空则用访问令牌）</string>
+    <string name="password_or_token">密码或令牌</string>
+    <string name="code">一次性验证码</string>
+    <string name="sign_in">登录</string>
+    <string name="sign_out">退出登录</string>
+    <string name="change_server">更换服务器</string>
+    <string name="refresh">刷新</string>
+    <string name="working">请稍候…</string>
+    <string name="no_alerts">没有告警</string>
+    <string name="simulated">模拟数据</string>
+    <string name="error_address">地址无效</string>
+    <string name="error_unreachable">服务器无响应</string>
+    <string name="error_certificate">证书与已确认的不符</string>
+    <string name="error_not_server">意外的应答</string>
+    <string name="error_credentials">登录被拒绝</string>
+    <string name="error_code_required">请输入一次性验证码</string>
+    <string name="error_bad_code">验证码错误</string>
+    <string name="error_too_many">尝试次数过多，请稍候</string>
+    <string name="error_signed_out">会话已结束</string>
+    <string name="error_forbidden">没有权限</string>
+    <string name="health">状态：%1$s</string>
+    <string name="mute_requested">已请求静音</string>
+    <string name="mute_confirmed">静音已确认</string>
+    <string name="mute_unconfirmed">静音未确认</string>
 </resources>

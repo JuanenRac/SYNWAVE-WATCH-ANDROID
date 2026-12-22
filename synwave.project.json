@@ -18,5 +18,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.1",
   "build": "./gradlew test",
-  "notes": "Repository skeleton. Kotlin alert inbox with tests and a Wear OS screen that shows there is no link. Nothing has run on SYNWAVE hardware."
+  "notes": "Reads the health and alarms of the server over HTTPS with a pinned certificate. Tried only against test doubles and a local test server; nothing has run on a watch or on SYNWAVE hardware."
 }

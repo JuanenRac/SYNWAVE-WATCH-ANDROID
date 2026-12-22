@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Non connesso</string>
+    <string name="server_address">Indirizzo del server</string>
+    <string name="check_certificate">Controlla certificato</string>
+    <string name="certificate_compare">Confronta con l’impronta mostrata dall’installatore</string>
+    <string name="certificate_matches">Corrisponde</string>
+    <string name="user">Utente (vuoto: token di accesso)</string>
+    <string name="password_or_token">Password o token</string>
+    <string name="code">Codice monouso</string>
+    <string name="sign_in">Accedi</string>
+    <string name="sign_out">Esci</string>
+    <string name="change_server">Cambia server</string>
+    <string name="refresh">Aggiorna</string>
+    <string name="working">Attendere…</string>
+    <string name="no_alerts">Nessun avviso</string>
+    <string name="simulated">Dati simulati</string>
+    <string name="error_address">Indirizzo non valido</string>
+    <string name="error_unreachable">Il server non risponde</string>
+    <string name="error_certificate">Il certificato non è quello confermato</string>
+    <string name="error_not_server">Risposta inattesa</string>
+    <string name="error_credentials">Accesso rifiutato</string>
+    <string name="error_code_required">Inserisci il codice monouso</string>
+    <string name="error_bad_code">Codice errato</string>
+    <string name="error_too_many">Troppi tentativi, attendi</string>
+    <string name="error_signed_out">La sessione è terminata</string>
+    <string name="error_forbidden">Non consentito</string>
+    <string name="health">Stato: %1$s</string>
+    <string name="mute_requested">Silenziamento richiesto</string>
+    <string name="mute_confirmed">Silenziamento confermato</string>
+    <string name="mute_unconfirmed">Silenziamento NON confermato</string>
 </resources>
