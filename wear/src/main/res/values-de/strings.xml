@@ -29,4 +29,5 @@
     <string name="mute_requested">Stummschaltung angefordert</string>
     <string name="mute_confirmed">Stummschaltung bestätigt</string>
     <string name="mute_unconfirmed">Stummschaltung NICHT bestätigt</string>
+    <string name="from_phone">Sitzung vom Telefon</string>
 </resources>

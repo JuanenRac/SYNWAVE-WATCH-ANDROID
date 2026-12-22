@@ -29,4 +29,5 @@
     <string name="mute_requested">Coupure demandée</string>
     <string name="mute_confirmed">Coupure confirmée</string>
     <string name="mute_unconfirmed">Coupure NON confirmée</string>
+    <string name="from_phone">Session envoyée par le téléphone</string>
 </resources>

@@ -29,4 +29,5 @@
     <string name="mute_requested">已请求静音</string>
     <string name="mute_confirmed">静音已确认</string>
     <string name="mute_unconfirmed">静音未确认</string>
+    <string name="from_phone">来自手机的会话</string>
 </resources>

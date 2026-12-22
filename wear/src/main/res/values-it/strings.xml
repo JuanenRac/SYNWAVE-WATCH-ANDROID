@@ -29,4 +29,5 @@
     <string name="mute_requested">Silenziamento richiesto</string>
     <string name="mute_confirmed">Silenziamento confermato</string>
     <string name="mute_unconfirmed">Silenziamento NON confermato</string>
+    <string name="from_phone">Sessione dal telefono</string>
 </resources>

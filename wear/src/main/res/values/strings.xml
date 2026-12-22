@@ -30,4 +30,5 @@
     <string name="mute_requested">Mute requested</string>
     <string name="mute_confirmed">Mute confirmed</string>
     <string name="mute_unconfirmed">Mute NOT confirmed</string>
+    <string name="from_phone">Session from the phone</string>
 </resources>
