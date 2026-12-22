@@ -64,6 +64,16 @@ Mostra solo avvisi, riepiloghi e conferme di lettura. Frequenza, potenza, utenti
 
 Un nucleo Kotlin con la casella degli avvisi e i relativi test, e una schermata Wear OS che dice solo che non c'è collegamento. Ancora nessun collegamento con telefono o server.
 
+## 📸 Schermate
+
+Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` (workflow `Screenshots`). L'app dell'orologio non si collega ancora a un server; oggi mostra solo questo.
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="L&#x27;app dell&#x27;orologio su uno schermo rotondo" width="35%">
+  <br>
+  <sub>L'app dell'orologio su uno schermo rotondo</sub>
+</p>
+
 ## 📊 Stato del progetto
 
 | Voce | Stato |

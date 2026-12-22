@@ -64,6 +64,16 @@ Sie zeigt nur Warnungen, Übersichten und Quittierungen. Frequenz, Leistung, Ben
 
 Ein Kotlin-Kern mit dem Warnungseingang und Tests sowie ein Wear-OS-Bildschirm, der nur anzeigt, dass keine Verbindung besteht. Noch keine Verbindung zu Telefon oder Server.
 
+## 📸 Bildschirmfotos
+
+Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screenshots.py` (Workflow `Screenshots`). Die Uhr-App verbindet sich noch mit keinem Server; mehr zeigt sie heute nicht.
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="Die Uhr-App auf einem runden Display" width="35%">
+  <br>
+  <sub>Die Uhr-App auf einem runden Display</sub>
+</p>
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |

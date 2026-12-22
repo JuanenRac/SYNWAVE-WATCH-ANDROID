@@ -64,6 +64,16 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 
 一个带警报收件箱及测试的 Kotlin 内核，以及只提示未连接的 Wear OS 界面。尚未与手机或服务器建立连接。
 
+## 📸 屏幕截图
+
+由 `tools/screenshots.py`（工作流 `Screenshots`）截取自在 Android 模拟器中运行的应用。手表应用尚不连接服务器；目前只显示这些内容。
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="圆形屏幕上的手表应用" width="35%">
+  <br>
+  <sub>圆形屏幕上的手表应用</sub>
+</p>
+
 ## 📊 项目状态
 
 | 项目 | 状态 |

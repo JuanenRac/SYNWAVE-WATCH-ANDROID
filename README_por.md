@@ -64,6 +64,16 @@ Só mostra alertas, resumos e confirmações. A frequência, a potência, os uti
 
 Um núcleo Kotlin com a caixa de alertas e os seus testes, e um ecrã Wear OS que apenas indica que não há ligação. Ainda sem ligação ao telemóvel ou ao servidor.
 
+## 📸 Capturas de ecrã
+
+Obtidas da aplicação em execução num emulador Android com `tools/screenshots.py` (workflow `Screenshots`). A aplicação do relógio ainda não se liga a um servidor; é tudo o que mostra hoje.
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="A aplicação do relógio num ecrã redondo" width="35%">
+  <br>
+  <sub>A aplicação do relógio num ecrã redondo</sub>
+</p>
+
 ## 📊 Estado do projeto
 
 | Item | Estado |

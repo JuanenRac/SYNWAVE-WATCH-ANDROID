@@ -64,6 +64,16 @@ Elle n'affiche que des alertes, des résumés et des acquittements. La fréquenc
 
 Un cœur Kotlin avec la boîte des alertes et ses tests, et un écran Wear OS qui indique seulement qu'il n'y a pas de liaison. Aucune liaison avec le téléphone ou le serveur pour l'instant.
 
+## 📸 Captures d'écran
+
+Prises sur l'application en fonctionnement dans un émulateur Android par `tools/screenshots.py` (workflow `Screenshots`). L'application de la montre ne se connecte pas encore à un serveur ; c'est tout ce qu'elle affiche aujourd'hui.
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="L&#x27;application de la montre sur un écran rond" width="35%">
+  <br>
+  <sub>L'application de la montre sur un écran rond</sub>
+</p>
+
 ## 📊 État du projet
 
 | Élément | État |

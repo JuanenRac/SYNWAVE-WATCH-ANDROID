@@ -64,6 +64,16 @@ Solo muestra alertas, resúmenes y acuses de recibo. Desde el reloj nunca se cam
 
 Un núcleo Kotlin con la bandeja de alertas y sus pruebas, y una pantalla Wear OS que solo indica que no hay enlace. Todavía sin enlace con el móvil ni el servidor.
 
+## 📸 Capturas de pantalla
+
+Tomadas de la aplicación en marcha en un emulador de Android con `tools/screenshots.py` (workflow `Screenshots`). La aplicación del reloj aún no se conecta a un servidor; esto es todo lo que muestra hoy.
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="La aplicación del reloj en una pantalla redonda" width="35%">
+  <br>
+  <sub>La aplicación del reloj en una pantalla redonda</sub>
+</p>
+
 ## 📊 Estado del proyecto
 
 | Elemento | Estado |
