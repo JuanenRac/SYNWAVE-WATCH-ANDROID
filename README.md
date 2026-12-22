@@ -64,6 +64,16 @@ It only shows alerts, summaries and acknowledgements. Frequency, power, users an
 
 A Kotlin core with the alert inbox and its tests, and a Wear OS screen that only says there is no link. No phone or server link yet.
 
+## 📸 Screenshots
+
+Taken from the application running in an Android emulator by `tools/screenshots.py` (workflow `Screenshots`). The watch application does not connect to a server yet; this is all it shows today.
+
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="The watch application on a round screen" width="35%">
+  <br>
+  <sub>The watch application on a round screen</sub>
+</p>
+
 ## 📊 Project status
 
 | Item | State |
