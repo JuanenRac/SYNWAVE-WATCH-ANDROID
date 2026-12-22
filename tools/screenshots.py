@@ -51,7 +51,15 @@ def capture(name: str, width: int) -> None:
 
 def main() -> None:
     adb("install", "-r", str(ROOT / "wear" / "build" / "outputs" / "apk" / "debug" / "wear-debug.apk"))
-    shell("am", "start", "-W", "-n", f"{APP}/.watch.MainActivity")
+    # A watch that has just booted goes back to its watch face; it is woken and the application is started until it stays.
+    for _ in range(6):
+        shell("input", "keyevent", "KEYCODE_WAKEUP")
+        shell("am", "start", "-W", "-n", f"{APP}/.watch.MainActivity")
+        time.sleep(10)
+        if any(node.get("text") == "Not connected" for node in nodes()):
+            break
+    else:
+        print(adb("logcat", "-d", "-t", "200", "AndroidRuntime:E", "ActivityTaskManager:I", "*:S").decode(errors="replace"))
     wait_for("Not connected")
     capture("watch", 320)
 
