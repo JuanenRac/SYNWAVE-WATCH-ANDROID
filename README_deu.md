@@ -62,11 +62,11 @@ Sie zeigt nur Warnungen, Übersichten und Quittierungen. Frequenz, Leistung, Ben
 
 ## 🔧 Was heute vorhanden ist
 
-Ein Kotlin-Kern mit dem Warnungseingang und Tests sowie ein Wear-OS-Bildschirm, der nur anzeigt, dass keine Verbindung besteht. Noch keine Verbindung zu Telefon oder Server.
+Die Uhr verbindet sich über HTTPS mit festgelegtem Zertifikat mit einem SYNWAVE-SERVER, durch eigene Anmeldung oder mit der Sitzung der Telefon-App, und zeigt den aktuellen Zustand (Sender, HF-Zustand, Zeitreferenz, Sperre „nur lokal“) und die aktiven Alarme. Sie kann einen Alarm quittieren, wenn die Rolle es erlaubt, vibriert bei einem neuen, kann im Hintergrund prüfen (standardmäßig aus) und hat eine Komplikation für das Zifferblatt. Nichts darauf steuert HF, Konfiguration oder Fehler. Kotlin-Kern mit Tests, acht Sprachen. Nur gegen Testattrappen und einen lokalen Testserver erprobt: nicht gegen einen installierten Server und nicht auf einer echten Uhr.
 
 ## 📸 Bildschirmfotos
 
-Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screenshots.py` (Workflow `Screenshots`). Die Uhr-App verbindet sich noch mit keinem Server; mehr zeigt sie heute nicht.
+Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screenshots.py` (Workflow `Screenshots`). Das Bild stammt von einem früheren Build ohne Server; von den verbundenen Bildschirmen gibt es noch keine Aufnahmen.
 
 <p align="center">
   <img src="docs/screenshots/watch.png" alt="Die Uhr-App auf einem runden Display" width="35%">
@@ -79,7 +79,7 @@ Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screensho
 | Punkt | Stand |
 |---|---|
 | Grundgerüst, Tests und CI | 🟡 |
-| Funktionen | 💡 |
+| Funktionen | 🟡 |
 | Prüfung auf echter Hardware | 🔴 |
 
 🟡 begonnen, 💡 geplant, 🔴 nicht erfolgt.

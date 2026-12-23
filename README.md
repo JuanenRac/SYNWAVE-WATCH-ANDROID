@@ -62,11 +62,11 @@ It only shows alerts, summaries and acknowledgements. Frequency, power, users an
 
 ## 🔧 What is here today
 
-A Kotlin core with the alert inbox and its tests, and a Wear OS screen that only says there is no link. No phone or server link yet.
+The watch connects to a SYNWAVE-SERVER over HTTPS with a pinned certificate, by signing in itself or with the session of the phone app, and shows the live state (transmitter, RF condition, time reference, local only lock) and the active alarms. It can acknowledge an alarm when the role allows, vibrates on a new one, can check in the background (off by default) and has a watch face complication. Nothing on it controls RF, configuration or faults. Kotlin core with tests, eight languages. Tried only against test doubles and a local test server: not against an installed server and not on a real watch.
 
 ## 📸 Screenshots
 
-Taken from the application running in an Android emulator by `tools/screenshots.py` (workflow `Screenshots`). The watch application does not connect to a server yet; this is all it shows today.
+Taken from the application running in an Android emulator by `tools/screenshots.py` (workflow `Screenshots`). The picture is of an earlier build without a server; the connected screens have not been pictured yet.
 
 <p align="center">
   <img src="docs/screenshots/watch.png" alt="The watch application on a round screen" width="35%">
@@ -79,7 +79,7 @@ Taken from the application running in an Android emulator by `tools/screenshots.
 | Item | State |
 |---|---|
 | Skeleton, tests and CI | 🟡 |
-| Features | 💡 |
+| Features | 🟡 |
 | Validation on real hardware | 🔴 |
 
 🟡 started, 💡 planned, 🔴 not done.

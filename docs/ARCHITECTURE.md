@@ -4,11 +4,7 @@ The Wear OS application for alerts and a short status summary on the wrist.
 
 It only shows alerts, summaries and acknowledgements. Frequency, power, users and firmware are never changed from the watch.
 
-Flow: Watch (Wear OS) -> SYNWAVE-SERVER (HTTPS; reads, and acknowledges alarms).
-
-## Today
-
-A Kotlin core (address, pinned certificate, sign-in, reading, acknowledging, sealed token, rules of the alarms) with its tests, and the screens of the watch. Tried only against test doubles and a local test server: not against an installed server, not on a watch.
+Flow: Watch (Wear OS) -> SYNWAVE-WATCH-ANDROID (alerts and summary) -> SYNWAVE-SERVER (public API over HTTPS).
 
 ## Connecting to the server
 
@@ -66,5 +62,9 @@ No screen lock is held and there is no permanent connection. This is a help, not
 ## Watch face
 
 A short text complication shows the number of active alarms of the last reading, or `?` when that reading is older than 30 minutes or there is none. With the alerts off it is only current while the application has been open recently. There is no tile.
+
+## Today
+
+The watch connects to a SYNWAVE-SERVER over HTTPS with a pinned certificate, by signing in itself or with the session of the phone app, and shows the live state (transmitter, RF condition, time reference, local only lock) and the active alarms. It can acknowledge an alarm when the role allows, vibrates on a new one, can check in the background (off by default) and has a watch face complication. Nothing on it controls RF, configuration or faults. Kotlin core with tests, eight languages. Tried only against test doubles and a local test server: not against an installed server and not on a real watch.
 
 ![Architecture](../images/architecture.svg)

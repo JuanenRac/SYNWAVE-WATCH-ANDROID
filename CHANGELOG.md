@@ -19,10 +19,11 @@ All notable changes to this project are documented here.
 - The watch connects to an installed SYNWAVE-SERVER (HTTPS, port 8471 by default) and shows its health, the state of a request to mute and the active alarms, read only. It signs in with a user and password, with the one-time code when the account has a second factor, or with an access token.
 - The certificate of the server is pinned by its SHA-256 fingerprint, which the watch shows for comparison before anything is sent. The token is stored only encrypted with a key of the Android Keystore; the password and the code are not stored.
 - The new texts are in the eight languages.
-- Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. The watch application does not connect to a server yet.
+- Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. The picture shows the application without a server.
 
 ### Changed
 
+- README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 

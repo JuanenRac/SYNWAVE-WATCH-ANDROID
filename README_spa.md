@@ -62,11 +62,11 @@ Solo muestra alertas, resúmenes y acuses de recibo. Desde el reloj nunca se cam
 
 ## 🔧 Qué hay hoy
 
-Un núcleo Kotlin con la bandeja de alertas y sus pruebas, y una pantalla Wear OS que solo indica que no hay enlace. Todavía sin enlace con el móvil ni el servidor.
+El reloj se conecta a un SYNWAVE-SERVER por HTTPS con el certificado fijado, iniciando sesión él mismo o con la sesión de la aplicación del teléfono, y muestra el estado en vivo (transmisor, condición de RF, referencia de tiempo, bloqueo de solo local) y las alarmas activas. Puede acusar recibo de una alarma si el rol lo permite, vibra con una nueva, puede comprobar en segundo plano (apagado por defecto) y tiene una complicación para la esfera. Nada en él controla la RF, la configuración ni los fallos. Núcleo Kotlin con pruebas, ocho idiomas. Solo probado con dobles de prueba y un servidor de pruebas local: no contra un servidor instalado ni en un reloj real.
 
 ## 📸 Capturas de pantalla
 
-Tomadas de la aplicación en marcha en un emulador de Android con `tools/screenshots.py` (workflow `Screenshots`). La aplicación del reloj aún no se conecta a un servidor; esto es todo lo que muestra hoy.
+Tomadas de la aplicación en marcha en un emulador de Android con `tools/screenshots.py` (workflow `Screenshots`). La imagen es de una compilación anterior, sin servidor; de las pantallas con conexión todavía no hay capturas.
 
 <p align="center">
   <img src="docs/screenshots/watch.png" alt="La aplicación del reloj en una pantalla redonda" width="35%">
@@ -79,7 +79,7 @@ Tomadas de la aplicación en marcha en un emulador de Android con `tools/screens
 | Elemento | Estado |
 |---|---|
 | Esqueleto, pruebas y CI | 🟡 |
-| Funciones | 💡 |
+| Funciones | 🟡 |
 | Validación en hardware real | 🔴 |
 
 🟡 empezado, 💡 previsto, 🔴 sin hacer.
