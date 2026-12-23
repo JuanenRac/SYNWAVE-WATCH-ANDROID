@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.1] - Live state, alarms and server connection on the watch
+
+- Repository skeleton: Kotlin alert inbox with tests and a Wear OS screen that shows there is no link.
+
 ### Added
 
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
@@ -24,7 +28,3 @@ All notable changes to this project are documented here.
 
 - **Compiles against Android SDK 37.1:** the updated Compose libraries need that minor API level; the target and minimum versions of the app do not change.
 - The workflows use the newer pinned versions of the actions they call.
-
-## [0.0.1]
-
-- Repository skeleton: Kotlin alert inbox with tests and a Wear OS screen that shows there is no link.
