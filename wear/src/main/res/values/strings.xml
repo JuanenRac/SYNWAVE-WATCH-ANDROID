@@ -2,4 +2,33 @@
 <resources>
     <string name="app_name" translatable="false">SYNWAVE</string>
     <string name="not_connected">Not connected</string>
+    <string name="server_address">Server address</string>
+    <string name="check_certificate">Check certificate</string>
+    <string name="certificate_compare">Compare with the fingerprint the installer printed</string>
+    <string name="certificate_matches">It matches</string>
+    <string name="user">User (empty: access token)</string>
+    <string name="password_or_token">Password or token</string>
+    <string name="code">One-time code</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="change_server">Change server</string>
+    <string name="refresh">Refresh</string>
+    <string name="working">Working…</string>
+    <string name="no_alerts">No alerts</string>
+    <string name="simulated">Simulated data</string>
+    <string name="error_address">Not a valid address</string>
+    <string name="error_unreachable">The server does not answer</string>
+    <string name="error_certificate">The certificate is not the confirmed one</string>
+    <string name="error_not_server">Unexpected answer</string>
+    <string name="error_credentials">Sign in refused</string>
+    <string name="error_code_required">Enter the one-time code</string>
+    <string name="error_bad_code">Wrong code</string>
+    <string name="error_too_many">Too many attempts, wait</string>
+    <string name="error_signed_out">The session ended</string>
+    <string name="error_forbidden">Not allowed</string>
+    <string name="health">Health: %1$s</string>
+    <string name="mute_requested">Mute requested</string>
+    <string name="mute_confirmed">Mute confirmed</string>
+    <string name="mute_unconfirmed">Mute NOT confirmed</string>
+    <string name="from_phone">Session from the phone</string>
 </resources>

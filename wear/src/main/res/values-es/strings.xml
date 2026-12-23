@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Sin conexión</string>
+    <string name="server_address">Dirección del servidor</string>
+    <string name="check_certificate">Comprobar certificado</string>
+    <string name="certificate_compare">Compárala con la huella que mostró el instalador</string>
+    <string name="certificate_matches">Coincide</string>
+    <string name="user">Usuario (vacío: token de acceso)</string>
+    <string name="password_or_token">Contraseña o token</string>
+    <string name="code">Código de un solo uso</string>
+    <string name="sign_in">Iniciar sesión</string>
+    <string name="sign_out">Cerrar sesión</string>
+    <string name="change_server">Cambiar servidor</string>
+    <string name="refresh">Actualizar</string>
+    <string name="working">Un momento…</string>
+    <string name="no_alerts">Sin alertas</string>
+    <string name="simulated">Datos simulados</string>
+    <string name="error_address">Dirección no válida</string>
+    <string name="error_unreachable">El servidor no responde</string>
+    <string name="error_certificate">El certificado no es el confirmado</string>
+    <string name="error_not_server">Respuesta inesperada</string>
+    <string name="error_credentials">Acceso rechazado</string>
+    <string name="error_code_required">Escribe el código de un solo uso</string>
+    <string name="error_bad_code">Código incorrecto</string>
+    <string name="error_too_many">Demasiados intentos, espera</string>
+    <string name="error_signed_out">La sesión ha terminado</string>
+    <string name="error_forbidden">No permitido</string>
+    <string name="health">Estado: %1$s</string>
+    <string name="mute_requested">Silencio solicitado</string>
+    <string name="mute_confirmed">Silencio confirmado</string>
+    <string name="mute_unconfirmed">Silencio NO confirmado</string>
+    <string name="from_phone">Sesión enviada por el teléfono</string>
 </resources>

@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Sem ligação</string>
+    <string name="server_address">Endereço do servidor</string>
+    <string name="check_certificate">Verificar certificado</string>
+    <string name="certificate_compare">Compare com a impressão digital mostrada pelo instalador</string>
+    <string name="certificate_matches">Coincide</string>
+    <string name="user">Utilizador (vazio: token de acesso)</string>
+    <string name="password_or_token">Palavra-passe ou token</string>
+    <string name="code">Código de utilização única</string>
+    <string name="sign_in">Iniciar sessão</string>
+    <string name="sign_out">Terminar sessão</string>
+    <string name="change_server">Mudar de servidor</string>
+    <string name="refresh">Atualizar</string>
+    <string name="working">A processar…</string>
+    <string name="no_alerts">Sem alertas</string>
+    <string name="simulated">Dados simulados</string>
+    <string name="error_address">Endereço inválido</string>
+    <string name="error_unreachable">O servidor não responde</string>
+    <string name="error_certificate">O certificado não é o confirmado</string>
+    <string name="error_not_server">Resposta inesperada</string>
+    <string name="error_credentials">Acesso recusado</string>
+    <string name="error_code_required">Introduza o código de utilização única</string>
+    <string name="error_bad_code">Código errado</string>
+    <string name="error_too_many">Demasiadas tentativas, aguarde</string>
+    <string name="error_signed_out">A sessão terminou</string>
+    <string name="error_forbidden">Não permitido</string>
+    <string name="health">Estado: %1$s</string>
+    <string name="mute_requested">Silenciamento pedido</string>
+    <string name="mute_confirmed">Silenciamento confirmado</string>
+    <string name="mute_unconfirmed">Silenciamento NÃO confirmado</string>
+    <string name="from_phone">Sessão enviada pelo telemóvel</string>
 </resources>

@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Non connecté</string>
+    <string name="server_address">Adresse du serveur</string>
+    <string name="check_certificate">Vérifier le certificat</string>
+    <string name="certificate_compare">Comparez avec l’empreinte affichée par l’installateur</string>
+    <string name="certificate_matches">Elle correspond</string>
+    <string name="user">Utilisateur (vide : jeton d’accès)</string>
+    <string name="password_or_token">Mot de passe ou jeton</string>
+    <string name="code">Code à usage unique</string>
+    <string name="sign_in">Se connecter</string>
+    <string name="sign_out">Se déconnecter</string>
+    <string name="change_server">Changer de serveur</string>
+    <string name="refresh">Actualiser</string>
+    <string name="working">Patientez…</string>
+    <string name="no_alerts">Aucune alerte</string>
+    <string name="simulated">Données simulées</string>
+    <string name="error_address">Adresse non valide</string>
+    <string name="error_unreachable">Le serveur ne répond pas</string>
+    <string name="error_certificate">Le certificat n’est pas celui confirmé</string>
+    <string name="error_not_server">Réponse inattendue</string>
+    <string name="error_credentials">Connexion refusée</string>
+    <string name="error_code_required">Saisissez le code à usage unique</string>
+    <string name="error_bad_code">Code incorrect</string>
+    <string name="error_too_many">Trop de tentatives, patientez</string>
+    <string name="error_signed_out">La session est terminée</string>
+    <string name="error_forbidden">Non autorisé</string>
+    <string name="health">État : %1$s</string>
+    <string name="mute_requested">Coupure demandée</string>
+    <string name="mute_confirmed">Coupure confirmée</string>
+    <string name="mute_unconfirmed">Coupure NON confirmée</string>
+    <string name="from_phone">Session envoyée par le téléphone</string>
 </resources>

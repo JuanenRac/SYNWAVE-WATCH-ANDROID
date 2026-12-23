@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Nicht verbunden</string>
+    <string name="server_address">Serveradresse</string>
+    <string name="check_certificate">Zertifikat prüfen</string>
+    <string name="certificate_compare">Mit dem Fingerabdruck des Installationsprogramms vergleichen</string>
+    <string name="certificate_matches">Stimmt überein</string>
+    <string name="user">Benutzer (leer: Zugriffstoken)</string>
+    <string name="password_or_token">Passwort oder Token</string>
+    <string name="code">Einmalcode</string>
+    <string name="sign_in">Anmelden</string>
+    <string name="sign_out">Abmelden</string>
+    <string name="change_server">Server wechseln</string>
+    <string name="refresh">Aktualisieren</string>
+    <string name="working">Bitte warten…</string>
+    <string name="no_alerts">Keine Meldungen</string>
+    <string name="simulated">Simulierte Daten</string>
+    <string name="error_address">Ungültige Adresse</string>
+    <string name="error_unreachable">Der Server antwortet nicht</string>
+    <string name="error_certificate">Das Zertifikat ist nicht das bestätigte</string>
+    <string name="error_not_server">Unerwartete Antwort</string>
+    <string name="error_credentials">Anmeldung abgelehnt</string>
+    <string name="error_code_required">Einmalcode eingeben</string>
+    <string name="error_bad_code">Falscher Code</string>
+    <string name="error_too_many">Zu viele Versuche, bitte warten</string>
+    <string name="error_signed_out">Die Sitzung ist beendet</string>
+    <string name="error_forbidden">Nicht erlaubt</string>
+    <string name="health">Zustand: %1$s</string>
+    <string name="mute_requested">Stummschaltung angefordert</string>
+    <string name="mute_confirmed">Stummschaltung bestätigt</string>
+    <string name="mute_unconfirmed">Stummschaltung NICHT bestätigt</string>
+    <string name="from_phone">Sitzung vom Telefon</string>
 </resources>

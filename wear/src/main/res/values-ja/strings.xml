@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">未接続</string>
+    <string name="server_address">サーバーのアドレス</string>
+    <string name="check_certificate">証明書を確認</string>
+    <string name="certificate_compare">インストーラーが表示した指紋と照合してください</string>
+    <string name="certificate_matches">一致する</string>
+    <string name="user">ユーザー（空欄はアクセストークン）</string>
+    <string name="password_or_token">パスワードまたはトークン</string>
+    <string name="code">ワンタイムコード</string>
+    <string name="sign_in">サインイン</string>
+    <string name="sign_out">サインアウト</string>
+    <string name="change_server">サーバーを変更</string>
+    <string name="refresh">更新</string>
+    <string name="working">処理中…</string>
+    <string name="no_alerts">アラートはありません</string>
+    <string name="simulated">模擬データ</string>
+    <string name="error_address">無効なアドレスです</string>
+    <string name="error_unreachable">サーバーが応答しません</string>
+    <string name="error_certificate">確認した証明書と違います</string>
+    <string name="error_not_server">想定外の応答です</string>
+    <string name="error_credentials">サインインが拒否されました</string>
+    <string name="error_code_required">ワンタイムコードを入力してください</string>
+    <string name="error_bad_code">コードが違います</string>
+    <string name="error_too_many">試行回数が多すぎます。お待ちください</string>
+    <string name="error_signed_out">セッションが終了しました</string>
+    <string name="error_forbidden">許可されていません</string>
+    <string name="health">状態: %1$s</string>
+    <string name="mute_requested">ミュートを要求中</string>
+    <string name="mute_confirmed">ミュートを確認</string>
+    <string name="mute_unconfirmed">ミュート未確認</string>
+    <string name="from_phone">電話から受け取ったセッション</string>
 </resources>
