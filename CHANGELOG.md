@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- README screenshot of the watch taken again: it shows the server address field.
+
 ## [0.0.1] - Live state, alarms and server connection on the watch
 
 - Repository skeleton: Kotlin alert inbox with tests and a Wear OS screen that shows there is no link.
