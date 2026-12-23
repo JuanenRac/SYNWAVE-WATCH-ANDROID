@@ -62,11 +62,11 @@ Mostra solo avvisi, riepiloghi e conferme di lettura. Frequenza, potenza, utenti
 
 ## 🔧 Cosa c'è oggi
 
-Un nucleo Kotlin con la casella degli avvisi e i relativi test, e una schermata Wear OS che dice solo che non c'è collegamento. Ancora nessun collegamento con telefono o server.
+L'orologio si collega a un SYNWAVE-SERVER in HTTPS con certificato fissato, accedendo da sé o con la sessione dell'app del telefono, e mostra lo stato in tempo reale (trasmettitore, condizione RF, riferimento di tempo, blocco solo locale) e gli allarmi attivi. Può confermare un allarme se il ruolo lo permette, vibra per uno nuovo, può controllare in background (disattivato per impostazione predefinita) e ha una complicazione per il quadrante. Nulla su di esso controlla RF, configurazione o guasti. Nucleo Kotlin con test, otto lingue. Provato solo con controfigure di test e un server di prova locale: non con un server installato né su un orologio reale.
 
 ## 📸 Schermate
 
-Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` (workflow `Screenshots`). L'app dell'orologio non si collega ancora a un server; oggi mostra solo questo.
+Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` (workflow `Screenshots`). L'immagine è di una compilazione precedente senza server; le schermate connesse non sono ancora state catturate.
 
 <p align="center">
   <img src="docs/screenshots/watch.png" alt="L&#x27;app dell&#x27;orologio su uno schermo rotondo" width="35%">
@@ -79,7 +79,7 @@ Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` 
 | Voce | Stato |
 |---|---|
 | Scheletro, test e CI | 🟡 |
-| Funzioni | 💡 |
+| Funzioni | 🟡 |
 | Validazione su hardware reale | 🔴 |
 
 🟡 avviato, 💡 previsto, 🔴 non fatto.

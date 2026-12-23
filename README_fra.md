@@ -62,11 +62,11 @@ Elle n'affiche que des alertes, des résumés et des acquittements. La fréquenc
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un cœur Kotlin avec la boîte des alertes et ses tests, et un écran Wear OS qui indique seulement qu'il n'y a pas de liaison. Aucune liaison avec le téléphone ou le serveur pour l'instant.
+La montre se connecte à un SYNWAVE-SERVER en HTTPS avec certificat épinglé, en ouvrant sa propre session ou avec celle de l'application du téléphone, et montre l'état en direct (émetteur, condition RF, référence de temps, verrou local uniquement) et les alarmes actives. Elle peut acquitter une alarme si le rôle le permet, vibre à une nouvelle, peut vérifier en arrière-plan (désactivé par défaut) et offre une complication de cadran. Rien n'y commande la RF, la configuration ou les défauts. Cœur Kotlin avec tests, huit langues. Essayée seulement contre des doublures de test et un serveur de test local : ni avec un serveur installé ni sur une vraie montre.
 
 ## 📸 Captures d'écran
 
-Prises sur l'application en fonctionnement dans un émulateur Android par `tools/screenshots.py` (workflow `Screenshots`). L'application de la montre ne se connecte pas encore à un serveur ; c'est tout ce qu'elle affiche aujourd'hui.
+Prises sur l'application en fonctionnement dans un émulateur Android par `tools/screenshots.py` (workflow `Screenshots`). L'image vient d'une version antérieure sans serveur ; les écrans connectés n'ont pas encore été capturés.
 
 <p align="center">
   <img src="docs/screenshots/watch.png" alt="L&#x27;application de la montre sur un écran rond" width="35%">
@@ -79,7 +79,7 @@ Prises sur l'application en fonctionnement dans un émulateur Android par `tools
 | Élément | État |
 |---|---|
 | Ossature, tests et CI | 🟡 |
-| Fonctions | 💡 |
+| Fonctions | 🟡 |
 | Validation sur matériel réel | 🔴 |
 
 🟡 commencé, 💡 prévu, 🔴 non fait.
