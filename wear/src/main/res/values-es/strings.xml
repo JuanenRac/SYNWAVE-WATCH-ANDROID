@@ -30,4 +30,26 @@
     <string name="mute_confirmed">Silencio confirmado</string>
     <string name="mute_unconfirmed">Silencio NO confirmado</string>
     <string name="from_phone">Sesión enviada por el teléfono</string>
+    <string name="transmitter">Transmisor: %1$s</string>
+    <string name="rf">RF: %1$s</string>
+    <string name="reference">Referencia de tiempo: %1$s</string>
+    <string name="unknown">desconocido</string>
+    <string name="local_only">Solo control local</string>
+    <string name="acknowledge">Reconocer</string>
+    <string name="acknowledged_by">Vista por %1$s</string>
+    <string name="error_gone">Esa alarma ya no está</string>
+    <string name="error_clock">Revisa la hora del reloj</string>
+    <string name="last_answer">Última respuesta a las %1$s</string>
+    <string name="alerts_on">Activar avisos</string>
+    <string name="alerts_off">Desactivar avisos</string>
+    <string name="alerts_note">Con la app cerrada comprueba cada 15 minutos aproximadamente. No es una alarma de seguridad.</string>
+    <string name="alerts_blocked">Las notificaciones no están permitidas</string>
+    <string name="more_alarms">%1$d más</string>
+    <string name="channel_grave">Alarmas graves</string>
+    <string name="channel_other">Otras alarmas</string>
+    <string name="channel_link">Conexión</string>
+    <string name="notice_alarm">Alarma: %1$s</string>
+    <string name="notice_offline">El servidor no responde: no se comprueban las alarmas</string>
+    <string name="notice_signed_out">La sesión ha terminado: no se comprueban las alarmas</string>
+    <string name="complication_label">Alarmas activas</string>
 </resources>

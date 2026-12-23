@@ -4,11 +4,11 @@ The Wear OS application for alerts and a short status summary on the wrist.
 
 It only shows alerts, summaries and acknowledgements. Frequency, power, users and firmware are never changed from the watch.
 
-Flow: Watch (Wear OS) -> SYNWAVE-SERVER (HTTPS, read only).
+Flow: Watch (Wear OS) -> SYNWAVE-SERVER (HTTPS; reads, and acknowledges alarms).
 
 ## Today
 
-A Kotlin core (address, pinned certificate, sign-in, reading, sealed token, alert inbox) with its tests, and the screens of the watch. Tried only against test doubles and a local test server: not against an installed server, not on a watch.
+A Kotlin core (address, pinned certificate, sign-in, reading, acknowledging, sealed token, rules of the alarms) with its tests, and the screens of the watch. Tried only against test doubles and a local test server: not against an installed server, not on a watch.
 
 ## Connecting to the server
 
@@ -38,6 +38,33 @@ Tried only with unit tests and a build: not with a real phone and watch.
 
 ## What it shows
 
-The health of the system, the state of a request to mute, and the active alarms, the gravest first. Besides signing in and out, every request is a read: no order is sent. It reads when it is opened and when Refresh is pressed.
+The health of the system, the transmitter state, the RF condition, the time reference, the local only lock, the state of a request to mute and the active alarms: those nobody has acknowledged first, then the gravest, then the newest. A value the server does not give is shown as unknown. Data of the simulator is marked as such.
+
+| Request | When |
+|---|---|
+| `GET /api/v1/system`, `/api/v1/alarms`, `/api/v1/me` | each reading |
+| `POST /api/v1/alarms/{id}/acknowledge` | the person presses the button, offered only when `/api/v1/me` lists `acknowledge` |
+| `POST /api/auth/login`, `/api/auth/logout` | signing in and out |
+
+There is no request that controls RF, the configuration or a fault. The time of the acknowledgement is taken from the clock of the server, as read last.
+
+## Offline and ended session
+
+A server that does not answer leaves no figure on the screen: only the time of the last answer. The watch keeps asking, less often each time (15, 30, 60, then 120 s). An ended session (401) erases the token and everything read, and asks to sign in again.
+
+## Alerts and battery
+
+| Situation | What happens |
+|---|---|
+| Screen in front | a reading every 15 s; a new alarm vibrates, longer for ERROR and CRITICAL |
+| Application closed, alerts switched on (off by default) | one check about every 15 minutes (the shortest period of WorkManager; Android delays it further while the watch sleeps), with a notification for each new alarm |
+| Four checks in a row without an answer | one notification: the alarms are not being checked |
+| The session ends | one notification, and the checks stop |
+
+No screen lock is held and there is no permanent connection. This is a help, not a safety alarm: an alarm may arrive many minutes late.
+
+## Watch face
+
+A short text complication shows the number of active alarms of the last reading, or `?` when that reading is older than 30 minutes or there is none. With the alerts off it is only current while the application has been open recently. There is no tile.
 
 ![Architecture](../images/architecture.svg)

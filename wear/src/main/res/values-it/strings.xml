@@ -30,4 +30,26 @@
     <string name="mute_confirmed">Silenziamento confermato</string>
     <string name="mute_unconfirmed">Silenziamento NON confermato</string>
     <string name="from_phone">Sessione dal telefono</string>
+    <string name="transmitter">Trasmettitore: %1$s</string>
+    <string name="rf">RF: %1$s</string>
+    <string name="reference">Riferimento di tempo: %1$s</string>
+    <string name="unknown">sconosciuto</string>
+    <string name="local_only">Solo controllo locale</string>
+    <string name="acknowledge">Riconosci</string>
+    <string name="acknowledged_by">Vista da %1$s</string>
+    <string name="error_gone">Questo allarme non c\'è più</string>
+    <string name="error_clock">Controlla l\'ora dell\'orologio</string>
+    <string name="last_answer">Ultima risposta alle %1$s</string>
+    <string name="alerts_on">Attiva avvisi</string>
+    <string name="alerts_off">Disattiva avvisi</string>
+    <string name="alerts_note">Con l\'app chiusa controlla circa ogni 15 minuti. Non è un allarme di sicurezza.</string>
+    <string name="alerts_blocked">Le notifiche non sono consentite</string>
+    <string name="more_alarms">Altri %1$d</string>
+    <string name="channel_grave">Allarmi gravi</string>
+    <string name="channel_other">Altri allarmi</string>
+    <string name="channel_link">Connessione</string>
+    <string name="notice_alarm">Allarme: %1$s</string>
+    <string name="notice_offline">Il server non risponde: gli allarmi non vengono controllati</string>
+    <string name="notice_signed_out">La sessione è terminata: gli allarmi non vengono controllati</string>
+    <string name="complication_label">Allarmi attivi</string>
 </resources>

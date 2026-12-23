@@ -30,4 +30,26 @@
     <string name="mute_confirmed">Silenciamento confirmado</string>
     <string name="mute_unconfirmed">Silenciamento NÃO confirmado</string>
     <string name="from_phone">Sessão enviada pelo telemóvel</string>
+    <string name="transmitter">Emissor: %1$s</string>
+    <string name="rf">RF: %1$s</string>
+    <string name="reference">Referência de tempo: %1$s</string>
+    <string name="unknown">desconhecido</string>
+    <string name="local_only">Apenas controlo local</string>
+    <string name="acknowledge">Reconhecer</string>
+    <string name="acknowledged_by">Visto por %1$s</string>
+    <string name="error_gone">Esse alarme já não existe</string>
+    <string name="error_clock">Verifique a hora do relógio</string>
+    <string name="last_answer">Última resposta às %1$s</string>
+    <string name="alerts_on">Ativar avisos</string>
+    <string name="alerts_off">Desativar avisos</string>
+    <string name="alerts_note">Com a aplicação fechada verifica cerca de 15 em 15 minutos. Não é um alarme de segurança.</string>
+    <string name="alerts_blocked">As notificações não são permitidas</string>
+    <string name="more_alarms">Mais %1$d</string>
+    <string name="channel_grave">Alarmes graves</string>
+    <string name="channel_other">Outros alarmes</string>
+    <string name="channel_link">Ligação</string>
+    <string name="notice_alarm">Alarme: %1$s</string>
+    <string name="notice_offline">O servidor não responde: os alarmes não estão a ser verificados</string>
+    <string name="notice_signed_out">A sessão terminou: os alarmes não estão a ser verificados</string>
+    <string name="complication_label">Alarmes ativos</string>
 </resources>

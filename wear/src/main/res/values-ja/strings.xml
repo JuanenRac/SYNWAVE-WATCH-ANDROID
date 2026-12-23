@@ -30,4 +30,26 @@
     <string name="mute_confirmed">ミュートを確認</string>
     <string name="mute_unconfirmed">ミュート未確認</string>
     <string name="from_phone">電話から受け取ったセッション</string>
+    <string name="transmitter">送信機: %1$s</string>
+    <string name="rf">RF: %1$s</string>
+    <string name="reference">時刻基準: %1$s</string>
+    <string name="unknown">不明</string>
+    <string name="local_only">ローカル操作のみ</string>
+    <string name="acknowledge">確認</string>
+    <string name="acknowledged_by">%1$s が確認済み</string>
+    <string name="error_gone">そのアラームはもうありません</string>
+    <string name="error_clock">時計の時刻を確認してください</string>
+    <string name="last_answer">最後の応答: %1$s</string>
+    <string name="alerts_on">通知をオン</string>
+    <string name="alerts_off">通知をオフ</string>
+    <string name="alerts_note">アプリを閉じている間は約15分ごとに確認します。安全用の警報ではありません。</string>
+    <string name="alerts_blocked">通知が許可されていません</string>
+    <string name="more_alarms">他%1$d件</string>
+    <string name="channel_grave">重大なアラーム</string>
+    <string name="channel_other">その他のアラーム</string>
+    <string name="channel_link">接続</string>
+    <string name="notice_alarm">アラーム: %1$s</string>
+    <string name="notice_offline">サーバーが応答しません。アラームを確認できません</string>
+    <string name="notice_signed_out">セッションが終了しました。アラームを確認できません</string>
+    <string name="complication_label">発生中のアラーム</string>
 </resources>

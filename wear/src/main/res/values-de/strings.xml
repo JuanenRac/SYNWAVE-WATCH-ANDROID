@@ -30,4 +30,26 @@
     <string name="mute_confirmed">Stummschaltung bestätigt</string>
     <string name="mute_unconfirmed">Stummschaltung NICHT bestätigt</string>
     <string name="from_phone">Sitzung vom Telefon</string>
+    <string name="transmitter">Sender: %1$s</string>
+    <string name="rf">HF: %1$s</string>
+    <string name="reference">Zeitreferenz: %1$s</string>
+    <string name="unknown">unbekannt</string>
+    <string name="local_only">Nur lokale Bedienung</string>
+    <string name="acknowledge">Quittieren</string>
+    <string name="acknowledged_by">Gesehen von %1$s</string>
+    <string name="error_gone">Diesen Alarm gibt es nicht mehr</string>
+    <string name="error_clock">Uhrzeit der Uhr prüfen</string>
+    <string name="last_answer">Letzte Antwort um %1$s</string>
+    <string name="alerts_on">Meldungen einschalten</string>
+    <string name="alerts_off">Meldungen ausschalten</string>
+    <string name="alerts_note">Bei geschlossener App wird etwa alle 15 Minuten geprüft. Kein Sicherheitsalarm.</string>
+    <string name="alerts_blocked">Benachrichtigungen sind nicht erlaubt</string>
+    <string name="more_alarms">%1$d weitere</string>
+    <string name="channel_grave">Schwere Alarme</string>
+    <string name="channel_other">Andere Alarme</string>
+    <string name="channel_link">Verbindung</string>
+    <string name="notice_alarm">Alarm: %1$s</string>
+    <string name="notice_offline">Der Server antwortet nicht: Alarme werden nicht geprüft</string>
+    <string name="notice_signed_out">Die Sitzung ist beendet: Alarme werden nicht geprüft</string>
+    <string name="complication_label">Aktive Alarme</string>
 </resources>
