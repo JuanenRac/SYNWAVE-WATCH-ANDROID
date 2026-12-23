@@ -30,4 +30,26 @@
     <string name="mute_confirmed">Coupure confirmée</string>
     <string name="mute_unconfirmed">Coupure NON confirmée</string>
     <string name="from_phone">Session envoyée par le téléphone</string>
+    <string name="transmitter">Émetteur : %1$s</string>
+    <string name="rf">RF : %1$s</string>
+    <string name="reference">Référence de temps : %1$s</string>
+    <string name="unknown">inconnu</string>
+    <string name="local_only">Commande locale seule</string>
+    <string name="acknowledge">Acquitter</string>
+    <string name="acknowledged_by">Vue par %1$s</string>
+    <string name="error_gone">Cette alarme n\'existe plus</string>
+    <string name="error_clock">Vérifiez l\'heure de la montre</string>
+    <string name="last_answer">Dernière réponse à %1$s</string>
+    <string name="alerts_on">Activer les alertes</string>
+    <string name="alerts_off">Désactiver les alertes</string>
+    <string name="alerts_note">Application fermée, vérification environ toutes les 15 minutes. Ce n\'est pas une alarme de sécurité.</string>
+    <string name="alerts_blocked">Les notifications ne sont pas autorisées</string>
+    <string name="more_alarms">%1$d de plus</string>
+    <string name="channel_grave">Alarmes graves</string>
+    <string name="channel_other">Autres alarmes</string>
+    <string name="channel_link">Connexion</string>
+    <string name="notice_alarm">Alarme : %1$s</string>
+    <string name="notice_offline">Le serveur ne répond pas : les alarmes ne sont pas vérifiées</string>
+    <string name="notice_signed_out">La session est terminée : les alarmes ne sont pas vérifiées</string>
+    <string name="complication_label">Alarmes actives</string>
 </resources>

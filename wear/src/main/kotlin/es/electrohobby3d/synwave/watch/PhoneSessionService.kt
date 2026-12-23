@@ -33,7 +33,10 @@ class PhoneSessionService : WearableListenerService() {
     override fun onRequest(nodeId: String, path: String, request: ByteArray): Task<ByteArray>? {
         if (path != HANDOFF_PATH) return null
         val kept = receiveHandoff(request, Store(applicationContext))
-        if (kept) PhoneChanges.count++
+        if (kept) {
+            Alerts.sessionChanged(applicationContext)
+            PhoneChanges.count++
+        }
         return Tasks.forResult(byteArrayOf(if (kept) 1 else 0))
     }
 
@@ -41,7 +44,10 @@ class PhoneSessionService : WearableListenerService() {
         for (event in dataEvents) {
             if (event.type != DataEvent.TYPE_CHANGED || event.dataItem.uri.path != REVOKE_PATH) continue
             val at = DataMapItem.fromDataItem(event.dataItem).dataMap.getLong(REVOKE_AT)
-            if (receiveRevocation(at, Store(applicationContext))) PhoneChanges.count++
+            if (receiveRevocation(at, Store(applicationContext))) {
+                Alerts.sessionChanged(applicationContext)
+                PhoneChanges.count++
+            }
         }
     }
 }

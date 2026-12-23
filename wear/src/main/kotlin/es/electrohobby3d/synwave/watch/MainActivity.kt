@@ -5,9 +5,13 @@
 // =============================================================================
 package es.electrohobby3d.synwave.watch
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,6 +45,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
@@ -50,11 +57,16 @@ import synwave.watch.Problem
 import synwave.watch.ServerClient
 import synwave.watch.Summary
 import synwave.watch.parseAddress
+import synwave.watch.pollDelayMs
 import synwave.watch.peekFingerprint
 import synwave.watch.readableFingerprint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.DateFormat
+import java.util.Date
+import java.util.UUID
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,7 +82,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Text("SYNWAVE", color = Color(0xFFFF2A3C))
                         // A session that arrives from the phone, or is taken back, starts the screen afresh.
-                        key(PhoneChanges.count) { App(store) }
+                        key(PhoneChanges.count) { App(store, lifecycle) }
                     }
                 }
             }
@@ -79,7 +91,8 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun App(store: Store) {
+private fun App(store: Store, lifecycle: Lifecycle) {
+    val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     var address by remember { mutableStateOf(store.address) }
     var fingerprint by remember { mutableStateOf(store.fingerprint) }
@@ -92,6 +105,9 @@ private fun App(store: Store) {
     var summary by remember { mutableStateOf<Summary?>(null) }
     var problem by remember { mutableStateOf<Problem?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var answered by remember { mutableStateOf<Long?>(null) }
+    var alerts by remember { mutableStateOf(store.alerts) }
+    var refused by remember { mutableStateOf(false) }
 
     fun client(): ServerClient? = parseAddress(address)?.let { ServerClient(PinnedTransport(it, fingerprint)) }
 
@@ -108,11 +124,22 @@ private fun App(store: Store) {
         }
     }
 
-    fun refresh() = work {
-        val held = token ?: return@work
-        val server = client() ?: return@work
-        when (val result = withContext(Dispatchers.IO) { server.read(held) }) {
-            is Outcome.Ok -> summary = result.value
+    /** One reading; true when the server answered. */
+    suspend fun read(): Boolean {
+        val held = token ?: return false
+        val server = client() ?: return false
+        val result = withContext(Dispatchers.IO) { server.read(held) }
+        // The session may have ended while the answer was on its way.
+        if (token != held || store.token().let { it != null && it != held }) return false
+        when (result) {
+            is Outcome.Ok -> {
+                summary = result.value
+                answered = System.currentTimeMillis()
+                problem = null
+                store.failedChecks = 0
+                Alerts.vibrate(context, Alerts.remember(context, result.value).announce)
+                return true
+            }
             is Outcome.Failed -> {
                 problem = result.problem
                 // Old figures are not left on the screen as if they were current.
@@ -120,13 +147,45 @@ private fun App(store: Store) {
                 if (result.problem == Problem.SIGNED_OUT) {
                     store.drop()
                     token = null
+                    Alerts.sessionChanged(context)
                 }
+                return false
             }
         }
     }
 
+    fun refresh() = work { read() }
+
+    fun acknowledge(alarmId: String) = work {
+        val held = token ?: return@work
+        val server = client() ?: return@work
+        val current = summary ?: return@work
+        val result = withContext(Dispatchers.IO) { server.acknowledge(held, current, alarmId, UUID.randomUUID().toString()) }
+        read()
+        if (result is Outcome.Failed && token != null) problem = result.problem
+    }
+
+    val askToNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        store.alerts = granted
+        alerts = granted
+        refused = !granted
+        Alerts.sync(context)
+    }
+
+    fun switchAlerts(on: Boolean) {
+        refused = false
+        if (on && !Alerts.allowed(context)) {
+            if (Build.VERSION.SDK_INT >= 33) askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS) else refused = true
+            return
+        }
+        store.alerts = on
+        alerts = on
+        Alerts.sync(context)
+    }
+
     fun forget() {
         store.forget()
+        Alerts.sessionChanged(context)
         address = ""
         fingerprint = ""
         offered = null
@@ -136,7 +195,18 @@ private fun App(store: Store) {
         needsCode = false
     }
 
-    LaunchedEffect(token) { if (token != null) refresh() }
+    // Asks only while the screen is in front; a server that does not answer is asked less often.
+    LaunchedEffect(token) {
+        if (token == null) return@LaunchedEffect
+        Alerts.sync(context)
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var failures = 0
+            while (true) {
+                failures = if (read()) 0 else failures + 1
+                delay(pollDelayMs(failures))
+            }
+        }
+    }
 
     problem?.let { Line(stringResource(messageOf(it)), Color(0xFFFFB300)) }
     if (busy) Line(stringResource(R.string.working))
@@ -144,8 +214,15 @@ private fun App(store: Store) {
     when {
         token != null -> {
             if (store.phoneIssued != null) Line(stringResource(R.string.from_phone), Color.LightGray)
-            summary?.let { SummaryView(it) }
+            summary?.let { SummaryView(it) { alarmId -> acknowledge(alarmId) } }
+            val last = answered
+            if (summary == null && last != null) {
+                Line(stringResource(R.string.last_answer, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(last))), Color.LightGray)
+            }
             Action(R.string.refresh) { refresh() }
+            Action(if (alerts) R.string.alerts_off else R.string.alerts_on) { switchAlerts(!alerts) }
+            if (refused) Line(stringResource(R.string.alerts_blocked), Color(0xFFFFB300))
+            Line(stringResource(R.string.alerts_note), Color.LightGray)
             Action(R.string.sign_out) {
                 work {
                     val held = token
@@ -155,6 +232,7 @@ private fun App(store: Store) {
                     store.drop()
                     token = null
                     summary = null
+                    Alerts.sessionChanged(context)
                 }
             }
         }
@@ -225,6 +303,8 @@ private fun messageOf(problem: Problem): Int = when (problem) {
     Problem.TOO_MANY -> R.string.error_too_many
     Problem.SIGNED_OUT -> R.string.error_signed_out
     Problem.FORBIDDEN -> R.string.error_forbidden
+    Problem.GONE -> R.string.error_gone
+    Problem.CLOCK -> R.string.error_clock
 }
 
 @Composable

@@ -6,6 +6,7 @@
 package es.electrohobby3d.synwave.watch
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -43,8 +44,31 @@ internal class Store(context: Context) : HandoffStore {
 
     private fun bound(address: String, fingerprint: String) = "$address|$fingerprint"
 
-    /** Empties everything but the moment of the last sign-out of the phone. */
-    private fun emptied() = revokedAt.let { preferences.edit().clear().putLong("revoked_at", it) }
+    /** Whether the person wants to be told of new alarms with the application closed. Off until switched on. */
+    var alerts: Boolean
+        get() = preferences.getBoolean("alerts", false)
+        set(value) = preferences.edit().putBoolean("alerts", value).apply()
+
+    /** The active alarms already known, so that each is announced once. */
+    val seen: Set<String> get() = preferences.getStringSet("seen", null).orEmpty().toSet()
+
+    /** The number of active alarms of the last reading and its moment; null when there is none. */
+    val count: Int? get() = preferences.getInt("count", -1).takeIf { it >= 0 }
+    val readAt: Long get() = preferences.getLong("read_at", 0)
+
+    var failedChecks: Int
+        get() = preferences.getInt("failed_checks", 0)
+        set(value) = preferences.edit().putInt("failed_checks", value).apply()
+
+    fun keepReading(seen: Set<String>, count: Int, at: Long) =
+        preferences.edit().putStringSet("seen", seen).putInt("count", count).putLong("read_at", at).apply()
+
+    /** Empties everything but the moment of the last sign-out of the phone and the switch of the alerts. */
+    private fun emptied(): SharedPreferences.Editor {
+        val revoked = revokedAt
+        val wanted = alerts
+        return preferences.edit().clear().putLong("revoked_at", revoked).putBoolean("alerts", wanted)
+    }
 
     fun trust(address: String, fingerprint: String) {
         emptied().putString("address", address).putString("fingerprint", fingerprint).apply()
@@ -67,7 +91,8 @@ internal class Store(context: Context) : HandoffStore {
         preferences.edit().remove("from_phone").apply { if (text == null) remove("token") else putString("token", text) }.apply()
     }
 
-    fun drop() = preferences.edit().remove("token").remove("from_phone").apply()
+    fun drop() = preferences.edit().remove("token").remove("from_phone")
+        .remove("seen").remove("count").remove("read_at").remove("failed_checks").apply()
 
     override val revokedAt: Long get() = preferences.getLong("revoked_at", 0)
 

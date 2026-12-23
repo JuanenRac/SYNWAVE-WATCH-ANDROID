@@ -18,5 +18,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.1",
   "build": "./gradlew test",
-  "notes": "Reads the health and alarms of the server over HTTPS with a pinned certificate. Tried only against test doubles and a local test server; nothing has run on a watch or on SYNWAVE hardware."
+  "notes": "Reads the state and alarms of the server over HTTPS with a pinned certificate, acknowledges alarms when the role allows and can notify new ones. Tried only against test doubles and a local test server; nothing has run on a watch or on SYNWAVE hardware."
 }

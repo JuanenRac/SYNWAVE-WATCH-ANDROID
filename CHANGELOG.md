@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Live state of the equipment (transmitter state, RF condition, time reference, local only lock), asked again while the screen is in front and less often while the server does not answer.
+- Acknowledge an alarm, offered only when the server says the role of the user may. RF, configuration and faults cannot be touched from the watch.
+- New alarms vibrate. Alerts with the application closed can be switched on: a check about every 15 minutes with notifications, and a warning when the server stops answering or the session ends. Not a safety alarm.
+- A watch face complication with the number of active alarms. Eight languages and tests. Not tried on a watch.
 - Take the session of the phone application: it is kept encrypted with the Android Keystore and erased when the phone signs out. Signing out on the watch does not end the session of the phone. Eight languages and tests. Not tried on real devices.
 - The watch connects to an installed SYNWAVE-SERVER (HTTPS, port 8471 by default) and shows its health, the state of a request to mute and the active alarms, read only. It signs in with a user and password, with the one-time code when the account has a second factor, or with an access token.
 - The certificate of the server is pinned by its SHA-256 fingerprint, which the watch shows for comparison before anything is sent. The token is stored only encrypted with a key of the Android Keystore; the password and the code are not stored.
