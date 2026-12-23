@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
 - Live state of the equipment (transmitter state, RF condition, time reference, local only lock), asked again while the screen is in front and less often while the server does not answer.
 - Acknowledge an alarm, offered only when the server says the role of the user may. RF, configuration and faults cannot be touched from the watch.
 - New alarms vibrate. Alerts with the application closed can be switched on: a check about every 15 minutes with notifications, and a warning when the server stops answering or the session ends. Not a safety alarm.
