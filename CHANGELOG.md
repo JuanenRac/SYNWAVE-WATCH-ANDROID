@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README screenshot of the watch taken again: it shows the server address field.
 
 ## [0.0.1] - Live state, alarms and server connection on the watch
