@@ -28,11 +28,6 @@ internal fun SummaryView(summary: Summary, onAcknowledge: (String) -> Unit) {
     Line(stringResource(R.string.rf, summary.rf.ifEmpty { unknown }), if (summary.rf == "ACTIVE" || summary.rf == "FAULT-MUTED") RED else Color.White)
     Line(stringResource(R.string.reference, summary.reference.ifEmpty { unknown }))
     if (summary.localOnly) Line(stringResource(R.string.local_only), Color.LightGray)
-    when (summary.mute) {
-        "REQUESTED" -> Line(stringResource(R.string.mute_requested), AMBER)
-        "CONFIRMED" -> Line(stringResource(R.string.mute_confirmed))
-        "UNCONFIRMED" -> Line(stringResource(R.string.mute_unconfirmed), RED)
-    }
     if (summary.alarms.isEmpty()) Line(stringResource(R.string.no_alerts))
     summary.alarms.take(SHOWN).forEach { alarm ->
         val seenBy = alarm.acknowledgedBy

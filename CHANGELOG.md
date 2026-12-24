@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Stop the transmission from the watch (`POST /api/v1/transmitter/stop`): a STOP button that asks for confirmation, offered when the server says the role may mute. The order is shown as requested, confirmed by a reading, not confirmed or rejected, as in SYNWAVE-ANDROID, and takes the place of the line about the request to mute. It is sent once; arming and going on air cannot be done from the watch. Eight languages and tests against test doubles. Not tried on a watch or against real equipment.
+- The test run names every test in its log.
 - Workflow `Release APK starts` (`.github/workflows/release-smoke.yml`, with `tools/release_smoke.sh`): builds the release APK, signs it with a throwaway key made in the run, starts it twice in an emulator and fails when the app closes. It runs on pull requests that change the app or its build, and by hand. No release key is in it.
 
 ### Changed

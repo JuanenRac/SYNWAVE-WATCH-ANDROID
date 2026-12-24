@@ -55,6 +55,10 @@ import synwave.watch.Outcome
 import synwave.watch.PinnedTransport
 import synwave.watch.Problem
 import synwave.watch.ServerClient
+import synwave.watch.StopOrder
+import synwave.watch.StopPhase
+import synwave.watch.afterReading
+import synwave.watch.shownStop
 import synwave.watch.Summary
 import synwave.watch.parseAddress
 import synwave.watch.pollDelayMs
@@ -108,6 +112,11 @@ private fun App(store: Store, lifecycle: Lifecycle) {
     var answered by remember { mutableStateOf<Long?>(null) }
     var alerts by remember { mutableStateOf(store.alerts) }
     var refused by remember { mutableStateOf(false) }
+    var stopOrder by remember { mutableStateOf<StopOrder?>(null) }
+    // Counts the stops, so that a reading asked for before one does not speak for it.
+    var stops by remember { mutableStateOf(0) }
+    // Whether the role may mute, kept while the server does not answer: the stop stays at hand.
+    var mayStop by remember { mutableStateOf<Boolean?>(null) }
 
     fun client(): ServerClient? = parseAddress(address)?.let { ServerClient(PinnedTransport(it, fingerprint)) }
 
@@ -128,12 +137,15 @@ private fun App(store: Store, lifecycle: Lifecycle) {
     suspend fun read(): Boolean {
         val held = token ?: return false
         val server = client() ?: return false
+        val before = stops
         val result = withContext(Dispatchers.IO) { server.read(held) }
         // The session may have ended while the answer was on its way.
         if (token != held || store.token().let { it != null && it != held }) return false
         when (result) {
             is Outcome.Ok -> {
                 summary = result.value
+                mayStop = result.value.canStop
+                if (before == stops) stopOrder = afterReading(stopOrder)
                 answered = System.currentTimeMillis()
                 problem = null
                 store.failedChecks = 0
@@ -165,6 +177,26 @@ private fun App(store: Store, lifecycle: Lifecycle) {
         if (result is Outcome.Failed && token != null) problem = result.problem
     }
 
+    /** Sends one stop, without waiting for a reading in progress. */
+    fun stop() {
+        val held = token ?: return
+        val server = client() ?: return
+        val known = summary
+        stops++
+        val mine = stops
+        stopOrder = StopOrder(StopPhase.REQUESTED)
+        scope.launch {
+            val order = withContext(Dispatchers.IO) { server.stop(held, known, UUID.randomUUID().toString()) }
+            if (token != held || mine != stops) return@launch
+            stopOrder = order
+            order.problem?.let { problem = it }
+            // The unit takes a moment to confirm: it is read now and once more shortly after.
+            read()
+            delay(3_000)
+            read()
+        }
+    }
+
     val askToNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         store.alerts = granted
         alerts = granted
@@ -193,6 +225,8 @@ private fun App(store: Store, lifecycle: Lifecycle) {
         summary = null
         problem = null
         needsCode = false
+        stopOrder = null
+        mayStop = null
     }
 
     // Asks only while the screen is in front; a server that does not answer is asked less often.
@@ -214,6 +248,8 @@ private fun App(store: Store, lifecycle: Lifecycle) {
     when {
         token != null -> {
             if (store.phoneIssued != null) Line(stringResource(R.string.from_phone), Color.LightGray)
+            // Offered until the server says the role may not mute.
+            StopControl(mayStop != false, shownStop(stopOrder, summary)) { stop() }
             summary?.let { SummaryView(it) { alarmId -> acknowledge(alarmId) } }
             val last = answered
             if (summary == null && last != null) {
@@ -232,6 +268,8 @@ private fun App(store: Store, lifecycle: Lifecycle) {
                     store.drop()
                     token = null
                     summary = null
+                    stopOrder = null
+                    mayStop = null
                     Alerts.sessionChanged(context)
                 }
             }
@@ -276,6 +314,8 @@ private fun App(store: Store, lifecycle: Lifecycle) {
                             store.keep(result.value)
                             secret = ""
                             needsCode = false
+                            stopOrder = null
+                            mayStop = null
                             token = result.value
                         }
                         is Outcome.Failed -> {

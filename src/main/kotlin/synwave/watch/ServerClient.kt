@@ -24,13 +24,15 @@ data class Summary(
     val canAcknowledge: Boolean,
     /** How far ahead of the clock of the watch the clock of the server is. */
     val clockOffsetMs: Long,
+    /** Whether the server says the role may mute, which is what a stop needs. */
+    val canStop: Boolean = false,
 )
 
 private val IDENTIFIER = Regex("[A-Za-z0-9._-]{1,64}")
 
 /**
- * Signs in, reads and acknowledges alarms. Acknowledging only records who saw an alarm; nothing here can change the
- * transmitter, its configuration or its RF.
+ * Signs in, reads, acknowledges alarms and stops. Acknowledging only records who saw an alarm, and a stop can only take RF
+ * away; nothing here can arm, go on air or change the configuration.
  */
 class ServerClient(private val transport: Transport, private val clock: () -> Long = System::currentTimeMillis) {
     /**
@@ -91,6 +93,41 @@ class ServerClient(private val transport: Transport, private val clock: () -> Lo
         }
     }
 
+    /**
+     * Orders a stop, once. [known] is the last reading, which names the person and what the role may do; without one the
+     * server is asked first. An order that gets no answer stays unconfirmed and is not sent again on its own. The server
+     * never refuses a stop for the time written in it.
+     */
+    fun stop(token: String, known: Summary?, commandId: String): StopOrder {
+        val order = attempt {
+            var actor = known?.actor.orEmpty()
+            var allowed = known?.canStop == true
+            if (actor.isEmpty()) {
+                val answer = transport.send("GET", "/api/v1/me", token, null)
+                if (answer.status != 200) return@attempt Outcome.Ok(refused(problemOf(answer.status)))
+                val me = data(answer.body) ?: return@attempt Outcome.Ok(refused(Problem.NOT_THIS_SERVER))
+                actor = me.text("actor")
+                allowed = may(me, "inhibit")
+            }
+            if (actor.isEmpty() || !allowed) return@attempt Outcome.Ok(refused(Problem.FORBIDDEN))
+            val time = Instant.ofEpochMilli(clock() + (known?.clockOffsetMs ?: 0)).toString()
+            val command = JSONObject().put("command_id", commandId).put("actor", actor).put("target", "transmitter")
+                .put("action", "transmitter.stop").put("timestamp_utc", time)
+            val answer = transport.send("POST", "/api/v1/transmitter/stop", token, command.toString())
+            if (answer.status != 200 && answer.status != 202) return@attempt Outcome.Ok(refused(problemOf(answer.status)))
+            val unit = data(answer.body)?.optJSONObject("resource")
+            val mute = unit?.optJSONObject("mute_request")?.text("status").orEmpty()
+            val phase = stopPhaseOf(mute, unit?.text("rf_condition").orEmpty()) ?: StopPhase.UNCONFIRMED
+            Outcome.Ok(StopOrder(phase, accepted = true))
+        }
+        return when (order) {
+            is Outcome.Ok -> order.value
+            is Outcome.Failed -> StopOrder(StopPhase.UNCONFIRMED, problem = order.problem)
+        }
+    }
+
+    private fun refused(problem: Problem) = StopOrder(StopPhase.REFUSED, problem = problem)
+
     /** Ends the session on the server. An access token has no session, and a failure changes nothing here. */
     fun signOut(token: String) {
         attempt { Outcome.Ok(transport.send("POST", "/api/auth/logout", token, "{}")) }
@@ -114,6 +151,11 @@ private fun data(body: String): JSONObject? = json(body)?.optJSONObject("data")
 
 private fun JSONObject.text(name: String): String = if (isNull(name)) "" else optString(name)
 
+private fun may(me: JSONObject, permission: String): Boolean {
+    val permissions = me.optJSONArray("permissions") ?: return false
+    return (0 until permissions.length()).any { permissions.optString(it) == permission }
+}
+
 private fun offsetOf(body: String, now: Long): Long = try {
     json(body)?.optString("timestamp_utc")?.let { Instant.parse(it).toEpochMilli() - now } ?: 0
 } catch (_: DateTimeParseException) {
@@ -133,7 +175,6 @@ fun summaryOf(systemBody: String, alarmsBody: String, meBody: String, now: Long)
             AlarmItem(it.text("alarm_id"), it.text("code"), it.text("severity"), it.text("started_at"), it.text("acknowledged_by").ifEmpty { null })
         }
     val transmitter = system.optJSONObject("transmitter")
-    val permissions = me.optJSONArray("permissions")
     val actor = me.text("actor")
     return Summary(
         health = health,
@@ -146,7 +187,8 @@ fun summaryOf(systemBody: String, alarmsBody: String, meBody: String, now: Long)
         alarms = ordered(active),
         actor = actor,
         // Offered only when the server says the role may do it.
-        canAcknowledge = actor.isNotEmpty() && permissions != null && (0 until permissions.length()).any { permissions.optString(it) == "acknowledge" },
+        canAcknowledge = actor.isNotEmpty() && may(me, "acknowledge"),
         clockOffsetMs = offsetOf(systemBody, now),
+        canStop = actor.isNotEmpty() && may(me, "inhibit"),
     )
 }
