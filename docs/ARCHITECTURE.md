@@ -77,6 +77,6 @@ A short text complication shows the number of active alarms of the last reading,
 
 ## Today
 
-The watch connects to a SYNWAVE-SERVER over HTTPS with a pinned certificate, by signing in itself or with the session of the phone app, and shows the live state (transmitter, RF condition, time reference, local only lock) and the active alarms. It can acknowledge an alarm and stop the transmission when the role allows, vibrates on a new one, can check in the background (off by default) and has a watch face complication. Nothing on it arms, goes on air or changes the configuration or a fault. Kotlin core with tests, eight languages. Tried only against test doubles and a local test server: not against an installed server and not on a real watch.
+The watch connects to a SYNWAVE-SERVER over HTTPS with a pinned certificate, by signing in itself or with the session of the phone app, and shows the live state (transmitter, RF condition, time reference, local only lock) and the active alarms. It can acknowledge an alarm and, after a confirmation, stop the transmission when the role allows, vibrates on a new one, can check in the background (off by default) and has a watch face complication. Nothing on it arms, goes on air or changes the configuration or faults. Kotlin core with tests, eight languages. Tried only against test doubles and a local test server: not against an installed server and not on a real watch.
 
 ![Architecture](../images/architecture.svg)

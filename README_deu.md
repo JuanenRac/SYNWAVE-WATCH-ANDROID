@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technik | Kotlin, Compose for Wear OS |
 | Ziel | Wear-OS-Uhren |
 | Lizenz | GPL-3.0-or-later |
+| Tests | 32 (`gradle test`) |
 
 ## 📡 Worum es geht
 
@@ -58,11 +59,11 @@ SYNWAVE ist ein Projekt für einen digitalen FM- (87-108 MHz) und DAB-Sender und
   <img src="images/architecture.svg" alt="Architektur" width="100%">
 </p>
 
-Sie zeigt nur Warnungen, Übersichten und Quittierungen. Frequenz, Leistung, Benutzer und Firmware werden nie von der Uhr aus geändert.
+Sie zeigt Warnungen und Übersichten, quittiert Alarme und kann die Aussendung stoppen. Scharfschalten und Senden kann sie nicht, und Frequenz, Leistung, Benutzer und Firmware werden nie von der Uhr aus geändert.
 
 ## 🔧 Was heute vorhanden ist
 
-Die Uhr verbindet sich über HTTPS mit festgelegtem Zertifikat mit einem SYNWAVE-SERVER, durch eigene Anmeldung oder mit der Sitzung der Telefon-App, und zeigt den aktuellen Zustand (Sender, HF-Zustand, Zeitreferenz, Sperre „nur lokal“) und die aktiven Alarme. Sie kann einen Alarm quittieren, wenn die Rolle es erlaubt, vibriert bei einem neuen, kann im Hintergrund prüfen (standardmäßig aus) und hat eine Komplikation für das Zifferblatt. Nichts darauf steuert HF, Konfiguration oder Fehler. Kotlin-Kern mit Tests, acht Sprachen. Nur gegen Testattrappen und einen lokalen Testserver erprobt: nicht gegen einen installierten Server und nicht auf einer echten Uhr.
+Die Uhr verbindet sich über HTTPS mit festgelegtem Zertifikat mit einem SYNWAVE-SERVER, durch eigene Anmeldung oder mit der Sitzung der Telefon-App, und zeigt den aktuellen Zustand (Sender, HF-Zustand, Zeitreferenz, Sperre „nur lokal“) und die aktiven Alarme. Sie kann, wenn die Rolle es erlaubt, einen Alarm quittieren und nach einer Bestätigung die Aussendung stoppen, vibriert bei einem neuen, kann im Hintergrund prüfen (standardmäßig aus) und hat eine Komplikation für das Zifferblatt. Nichts darauf schaltet scharf, sendet oder ändert Konfiguration oder Fehler. Kotlin-Kern mit Tests, acht Sprachen. Nur gegen Testattrappen und einen lokalen Testserver erprobt: nicht gegen einen installierten Server und nicht auf einer echten Uhr.
 
 ## 📸 Bildschirmfotos
 

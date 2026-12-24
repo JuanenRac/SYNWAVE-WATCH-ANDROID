@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Stack | Kotlin, Compose for Wear OS |
 | Target | Wear OS watches |
 | License | GPL-3.0-or-later |
+| Tests | 32 (`gradle test`) |
 
 ## 📡 What it is
 
@@ -58,11 +59,11 @@ SYNWAVE is a digital FM (87-108 MHz) and DAB (174-230 MHz) transmitter and excit
   <img src="images/architecture.svg" alt="Architecture" width="100%">
 </p>
 
-It only shows alerts, summaries and acknowledgements. Frequency, power, users and firmware are never changed from the watch.
+It shows alerts and summaries, acknowledges alarms and can stop the transmission. It cannot arm or go on air, and frequency, power, users and firmware are never changed from the watch.
 
 ## 🔧 What is here today
 
-The watch connects to a SYNWAVE-SERVER over HTTPS with a pinned certificate, by signing in itself or with the session of the phone app, and shows the live state (transmitter, RF condition, time reference, local only lock) and the active alarms. It can acknowledge an alarm when the role allows, vibrates on a new one, can check in the background (off by default) and has a watch face complication. Nothing on it controls RF, configuration or faults. Kotlin core with tests, eight languages. Tried only against test doubles and a local test server: not against an installed server and not on a real watch.
+The watch connects to a SYNWAVE-SERVER over HTTPS with a pinned certificate, by signing in itself or with the session of the phone app, and shows the live state (transmitter, RF condition, time reference, local only lock) and the active alarms. It can acknowledge an alarm and, after a confirmation, stop the transmission when the role allows, vibrates on a new one, can check in the background (off by default) and has a watch face complication. Nothing on it arms, goes on air or changes the configuration or faults. Kotlin core with tests, eight languages. Tried only against test doubles and a local test server: not against an installed server and not on a real watch.
 
 ## 📸 Screenshots
 
