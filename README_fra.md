@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technologies | Kotlin, Compose for Wear OS |
 | Cible | Montres Wear OS |
 | Licence | GPL-3.0-or-later |
+| Tests | 32 (`gradle test`) |
 
 ## 📡 De quoi il s'agit
 
@@ -58,11 +59,11 @@ SYNWAVE est un projet d'émetteur-excitateur numérique FM (87-108 MHz) et DAB (
   <img src="images/architecture.svg" alt="Architecture" width="100%">
 </p>
 
-Elle n'affiche que des alertes, des résumés et des acquittements. La fréquence, la puissance, les utilisateurs et le micrologiciel ne se modifient jamais depuis la montre.
+Elle affiche des alertes et des résumés, acquitte les alarmes et peut arrêter l'émission. Elle ne peut ni armer ni émettre, et la fréquence, la puissance, les utilisateurs et le micrologiciel ne se modifient jamais depuis la montre.
 
 ## 🔧 Ce qui existe aujourd'hui
 
-La montre se connecte à un SYNWAVE-SERVER en HTTPS avec certificat épinglé, en ouvrant sa propre session ou avec celle de l'application du téléphone, et montre l'état en direct (émetteur, condition RF, référence de temps, verrou local uniquement) et les alarmes actives. Elle peut acquitter une alarme si le rôle le permet, vibre à une nouvelle, peut vérifier en arrière-plan (désactivé par défaut) et offre une complication de cadran. Rien n'y commande la RF, la configuration ou les défauts. Cœur Kotlin avec tests, huit langues. Essayée seulement contre des doublures de test et un serveur de test local : ni avec un serveur installé ni sur une vraie montre.
+La montre se connecte à un SYNWAVE-SERVER en HTTPS avec certificat épinglé, en ouvrant sa propre session ou avec celle de l'application du téléphone, et montre l'état en direct (émetteur, condition RF, référence de temps, verrou local uniquement) et les alarmes actives. Si le rôle le permet, elle peut acquitter une alarme et, après confirmation, arrêter l'émission, vibre à une nouvelle, peut vérifier en arrière-plan (désactivé par défaut) et offre une complication de cadran. Rien n'y permet d'armer, d'émettre ni de changer la configuration ou les défauts. Cœur Kotlin avec tests, huit langues. Essayée seulement contre des doublures de test et un serveur de test local : ni avec un serveur installé ni sur une vraie montre.
 
 ## 📸 Captures d'écran
 

@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnologia | Kotlin, Compose for Wear OS |
 | Destino | Relógios Wear OS |
 | Licença | GPL-3.0-or-later |
+| Testes | 32 (`gradle test`) |
 
 ## 📡 O que é
 
@@ -58,11 +59,11 @@ O SYNWAVE é um projeto de emissor e excitador digital FM (87-108 MHz) e DAB (17
   <img src="images/architecture.svg" alt="Arquitetura" width="100%">
 </p>
 
-Só mostra alertas, resumos e confirmações. A frequência, a potência, os utilizadores e o firmware nunca são alterados a partir do relógio.
+Mostra alertas e resumos, confirma a receção de alarmes e pode parar a emissão. Não pode armar nem emitir, e a frequência, a potência, os utilizadores e o firmware nunca são alterados a partir do relógio.
 
 ## 🔧 O que existe hoje
 
-O relógio liga-se a um SYNWAVE-SERVER por HTTPS com o certificado fixado, iniciando sessão ele próprio ou com a sessão da aplicação do telemóvel, e mostra o estado em direto (emissor, condição de RF, referência de tempo, bloqueio apenas local) e os alarmes ativos. Pode confirmar a receção de um alarme quando o perfil o permite, vibra com um novo, pode verificar em segundo plano (desligado por omissão) e tem uma complicação para o mostrador. Nada nele controla a RF, a configuração ou as falhas. Núcleo Kotlin com testes, oito idiomas. Experimentado apenas com duplos de teste e um servidor de teste local: não com um servidor instalado nem num relógio real.
+O relógio liga-se a um SYNWAVE-SERVER por HTTPS com o certificado fixado, iniciando sessão ele próprio ou com a sessão da aplicação do telemóvel, e mostra o estado em direto (emissor, condição de RF, referência de tempo, bloqueio apenas local) e os alarmes ativos. Quando o perfil o permite, pode confirmar a receção de um alarme e, após confirmação, parar a emissão, vibra com um novo, pode verificar em segundo plano (desligado por omissão) e tem uma complicação para o mostrador. Nada nele arma, emite ou altera a configuração ou as falhas. Núcleo Kotlin com testes, oito idiomas. Experimentado apenas com duplos de teste e um servidor de teste local: não com um servidor instalado nem num relógio real.
 
 ## 📸 Capturas de ecrã
 

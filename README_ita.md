@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnologie | Kotlin, Compose for Wear OS |
 | Destinazione | Orologi Wear OS |
 | Licenza | GPL-3.0-or-later |
+| Test | 32 (`gradle test`) |
 
 ## 📡 Che cos'è
 
@@ -58,11 +59,11 @@ SYNWAVE è un progetto di trasmettitore ed eccitatore digitale FM (87-108 MHz) e
   <img src="images/architecture.svg" alt="Architettura" width="100%">
 </p>
 
-Mostra solo avvisi, riepiloghi e conferme di lettura. Frequenza, potenza, utenti e firmware non si cambiano mai dall'orologio.
+Mostra avvisi e riepiloghi, conferma gli allarmi e può fermare la trasmissione. Non può armare né trasmettere, e frequenza, potenza, utenti e firmware non si cambiano mai dall'orologio.
 
 ## 🔧 Cosa c'è oggi
 
-L'orologio si collega a un SYNWAVE-SERVER in HTTPS con certificato fissato, accedendo da sé o con la sessione dell'app del telefono, e mostra lo stato in tempo reale (trasmettitore, condizione RF, riferimento di tempo, blocco solo locale) e gli allarmi attivi. Può confermare un allarme se il ruolo lo permette, vibra per uno nuovo, può controllare in background (disattivato per impostazione predefinita) e ha una complicazione per il quadrante. Nulla su di esso controlla RF, configurazione o guasti. Nucleo Kotlin con test, otto lingue. Provato solo con controfigure di test e un server di prova locale: non con un server installato né su un orologio reale.
+L'orologio si collega a un SYNWAVE-SERVER in HTTPS con certificato fissato, accedendo da sé o con la sessione dell'app del telefono, e mostra lo stato in tempo reale (trasmettitore, condizione RF, riferimento di tempo, blocco solo locale) e gli allarmi attivi. Se il ruolo lo permette, può confermare un allarme e, dopo una conferma, fermare la trasmissione, vibra per uno nuovo, può controllare in background (disattivato per impostazione predefinita) e ha una complicazione per il quadrante. Nulla su di esso arma, trasmette o cambia la configurazione o i guasti. Nucleo Kotlin con test, otto lingue. Provato solo con controfigure di test e un server di prova locale: non con un server installato né su un orologio reale.
 
 ## 📸 Schermate
 

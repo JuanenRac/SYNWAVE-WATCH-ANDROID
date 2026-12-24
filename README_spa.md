@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnología | Kotlin, Compose for Wear OS |
 | Destino | Relojes Wear OS |
 | Licencia | GPL-3.0-or-later |
+| Pruebas | 32 (`gradle test`) |
 
 ## 📡 Qué es
 
@@ -58,11 +59,11 @@ SYNWAVE es un proyecto de transmisor y excitador digital FM (87-108 MHz) y DAB (
   <img src="images/architecture.svg" alt="Arquitectura" width="100%">
 </p>
 
-Solo muestra alertas, resúmenes y acuses de recibo. Desde el reloj nunca se cambian frecuencia, potencia, usuarios ni firmware.
+Muestra alertas y resúmenes, acusa recibo de alarmas y puede parar la emisión. No puede armar ni emitir, y desde el reloj nunca se cambian frecuencia, potencia, usuarios ni firmware.
 
 ## 🔧 Qué hay hoy
 
-El reloj se conecta a un SYNWAVE-SERVER por HTTPS con el certificado fijado, iniciando sesión él mismo o con la sesión de la aplicación del teléfono, y muestra el estado en vivo (transmisor, condición de RF, referencia de tiempo, bloqueo de solo local) y las alarmas activas. Puede acusar recibo de una alarma si el rol lo permite, vibra con una nueva, puede comprobar en segundo plano (apagado por defecto) y tiene una complicación para la esfera. Nada en él controla la RF, la configuración ni los fallos. Núcleo Kotlin con pruebas, ocho idiomas. Solo probado con dobles de prueba y un servidor de pruebas local: no contra un servidor instalado ni en un reloj real.
+El reloj se conecta a un SYNWAVE-SERVER por HTTPS con el certificado fijado, iniciando sesión él mismo o con la sesión de la aplicación del teléfono, y muestra el estado en vivo (transmisor, condición de RF, referencia de tiempo, bloqueo de solo local) y las alarmas activas. Puede acusar recibo de una alarma y, tras confirmarlo, parar la emisión si el rol lo permite, vibra con una nueva, puede comprobar en segundo plano (apagado por defecto) y tiene una complicación para la esfera. Nada en él arma, emite ni cambia la configuración o los fallos. Núcleo Kotlin con pruebas, ocho idiomas. Solo probado con dobles de prueba y un servidor de pruebas local: no contra un servidor instalado ni en un reloj real.
 
 ## 📸 Capturas de pantalla
 

@@ -23,4 +23,6 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // Each test is named in the log, so that their number can be read from a run.
+    testLogging { events("passed", "skipped", "failed") }
 }
