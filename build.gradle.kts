@@ -14,8 +14,8 @@ version = "0.0.2"
 
 dependencies {
     // Android brings its own org.json; the tests run without Android.
-    compileOnly("org.json:json:20250517")
-    testImplementation("org.json:json:20250517")
+    compileOnly("org.json:json:20261213")
+    testImplementation("org.json:json:20261213")
     testImplementation(kotlin("test"))
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
