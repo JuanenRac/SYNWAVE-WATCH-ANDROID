@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "synwave.watch"
-version = "0.0.1"
+version = "0.0.2"
 
 dependencies {
     // Android brings its own org.json; the tests run without Android.
