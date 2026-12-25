@@ -58,4 +58,6 @@
     <string name="notice_offline">服务器无响应:未检查告警</string>
     <string name="notice_signed_out">会话已结束:未检查告警</string>
     <string name="complication_label">活动告警</string>
+    <string name="show_secret">显示输入内容</string>
+    <string name="hide_secret">隐藏输入内容</string>
 </resources>

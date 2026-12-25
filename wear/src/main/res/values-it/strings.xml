@@ -58,4 +58,6 @@
     <string name="notice_offline">Il server non risponde: gli allarmi non vengono controllati</string>
     <string name="notice_signed_out">La sessione è terminata: gli allarmi non vengono controllati</string>
     <string name="complication_label">Allarmi attivi</string>
+    <string name="show_secret">Mostra il testo</string>
+    <string name="hide_secret">Nascondi il testo</string>
 </resources>

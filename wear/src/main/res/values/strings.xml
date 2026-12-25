@@ -59,4 +59,6 @@
     <string name="notice_offline">The server does not answer: alarms are not being checked</string>
     <string name="notice_signed_out">The session ended: alarms are not being checked</string>
     <string name="complication_label">Active alarms</string>
+    <string name="show_secret">Show what is typed</string>
+    <string name="hide_secret">Hide what is typed</string>
 </resources>

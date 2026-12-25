@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The password or token of the sign-in has an eye that shows what is typed and hides it again.
+
 - Dependencies are updated (org.json, WorkManager and the watch face complications library), and the CodeQL actions are updated to their current revision.
 
 ## [0.0.2] - Stop the transmission from the watch

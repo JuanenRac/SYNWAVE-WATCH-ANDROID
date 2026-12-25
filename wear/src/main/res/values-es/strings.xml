@@ -58,4 +58,6 @@
     <string name="notice_offline">El servidor no responde: no se comprueban las alarmas</string>
     <string name="notice_signed_out">La sesión ha terminado: no se comprueban las alarmas</string>
     <string name="complication_label">Alarmas activas</string>
+    <string name="show_secret">Mostrar lo escrito</string>
+    <string name="hide_secret">Ocultar lo escrito</string>
 </resources>

@@ -58,4 +58,6 @@
     <string name="notice_offline">Der Server antwortet nicht: Alarme werden nicht geprüft</string>
     <string name="notice_signed_out">Die Sitzung ist beendet: Alarme werden nicht geprüft</string>
     <string name="complication_label">Aktive Alarme</string>
+    <string name="show_secret">Eingabe anzeigen</string>
+    <string name="hide_secret">Eingabe verbergen</string>
 </resources>

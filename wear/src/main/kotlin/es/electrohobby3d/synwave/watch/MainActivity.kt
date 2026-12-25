@@ -13,6 +13,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -361,6 +367,8 @@ private fun Action(label: Int, onClick: () -> Unit) {
 
 @Composable
 private fun Field(label: Int, value: String, keyboard: KeyboardType, hidden: Boolean = false, onChange: (String) -> Unit) {
+    // A secret is covered until the eye under it is pressed.
+    var shown by remember { mutableStateOf(false) }
     Line(stringResource(label), Color.LightGray)
     BasicTextField(
         value = value,
@@ -369,7 +377,15 @@ private fun Field(label: Int, value: String, keyboard: KeyboardType, hidden: Boo
         textStyle = TextStyle(color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center),
         cursorBrush = SolidColor(Color.White),
         keyboardOptions = KeyboardOptions(keyboardType = keyboard, autoCorrectEnabled = false),
-        visualTransformation = if (hidden) PasswordVisualTransformation() else VisualTransformation.None,
+        visualTransformation = if (hidden && !shown) PasswordVisualTransformation() else VisualTransformation.None,
         modifier = Modifier.fillMaxWidth().border(1.dp, Color.Gray).padding(8.dp),
     )
+    if (hidden) {
+        Image(
+            painter = painterResource(if (shown) R.drawable.ic_eye_off else R.drawable.ic_eye),
+            contentDescription = stringResource(if (shown) R.string.hide_secret else R.string.show_secret),
+            colorFilter = ColorFilter.tint(Color.White),
+            modifier = Modifier.clickable(role = Role.Button) { shown = !shown }.padding(8.dp).size(24.dp),
+        )
+    }
 }
