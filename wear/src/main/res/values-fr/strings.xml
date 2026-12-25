@@ -58,4 +58,6 @@
     <string name="notice_offline">Le serveur ne répond pas : les alarmes ne sont pas vérifiées</string>
     <string name="notice_signed_out">La session est terminée : les alarmes ne sont pas vérifiées</string>
     <string name="complication_label">Alarmes actives</string>
+    <string name="show_secret">Afficher la saisie</string>
+    <string name="hide_secret">Masquer la saisie</string>
 </resources>

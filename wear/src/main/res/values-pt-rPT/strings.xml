@@ -58,4 +58,6 @@
     <string name="notice_offline">O servidor não responde: os alarmes não estão a ser verificados</string>
     <string name="notice_signed_out">A sessão terminou: os alarmes não estão a ser verificados</string>
     <string name="complication_label">Alarmes ativos</string>
+    <string name="show_secret">Mostrar o que foi escrito</string>
+    <string name="hide_secret">Ocultar o que foi escrito</string>
 </resources>

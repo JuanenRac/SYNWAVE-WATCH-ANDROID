@@ -58,4 +58,6 @@
     <string name="notice_offline">サーバーが応答しません。アラームを確認できません</string>
     <string name="notice_signed_out">セッションが終了しました。アラームを確認できません</string>
     <string name="complication_label">発生中のアラーム</string>
+    <string name="show_secret">入力を表示</string>
+    <string name="hide_secret">入力を隠す</string>
 </resources>
