@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- CI: a push starts the workflow only on `main`, so a pull request is checked once.
+
 ### Added
 
 - Stop the transmission from the watch (`POST /api/v1/transmitter/stop`): a STOP button that asks for confirmation, offered when the server says the role may mute. The order is shown as requested, confirmed by a reading, not confirmed or rejected, as in SYNWAVE-ANDROID, and takes the place of the line about the request to mute. It is sent once; arming and going on air cannot be done from the watch. Eight languages and tests against test doubles. Not tried on a watch or against real equipment.
