@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Dependencies are updated (org.json, WorkManager and the watch face complications library), and the CodeQL actions are updated to their current revision.
+
 ## [0.0.2] - Stop the transmission from the watch
 
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
