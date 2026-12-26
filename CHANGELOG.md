@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - The password or token of the sign-in has an eye that shows what is typed and hides it again.
 
 - Dependencies are updated (org.json, WorkManager and the watch face complications library), and the CodeQL actions are updated to their current revision.
