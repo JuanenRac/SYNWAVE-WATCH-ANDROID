@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-WATCH-ANDROID",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "role": "Alerts and summary on the wrist",
   "stack": "Kotlin, Compose for Wear OS",
   "technologies": [
@@ -16,7 +16,7 @@
   "hardware_bound": false,
   "family": "Clients",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.2",
+  "native_version": "0.0.3",
   "build": "./gradlew test",
   "notes": "Wear OS companion that shows the live state and alarms of the server over HTTPS with a pinned certificate and acknowledges alarms when the role allows. Tried only against test doubles and a local test server. Nothing has run on SYNWAVE hardware."
 }
