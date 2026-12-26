@@ -11,8 +11,8 @@
     "Compose"
   ],
   "deployment_target": "Wear OS watches",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Clients",
   "parent": "SYNWAVE-CORE",
